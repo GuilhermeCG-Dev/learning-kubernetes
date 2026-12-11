@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app-producao
+  labels:
+    app: app-producao
+spec:
+  nodeSelector:
+    ambiente: homog
+  containers:
+  - name: app
+    image: nginx:1.25

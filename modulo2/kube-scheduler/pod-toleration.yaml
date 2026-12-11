@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app-especial
+  labels:
+    app: app-especial
+spec:
+  tolerations:
+  - key: "reservado"
+    operator: "Equal"
+    value: "true"
+    effect: "NoSchedule"
+  containers:
+  - name: app
+    image: nginx:1.25

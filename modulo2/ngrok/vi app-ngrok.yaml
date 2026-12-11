@@ -1,0 +1,208 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ngrok-demo-html
+  namespace: demo
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Kubernetes + ngrok</title>
+      <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+          background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+          color: #e2e8f0;
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .container {
+          text-align: center;
+          max-width: 700px;
+          padding: 40px;
+        }
+        .logo {
+          font-size: 72px;
+          margin-bottom: 20px;
+        }
+        h1 {
+          font-size: 2.5rem;
+          background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          margin-bottom: 12px;
+        }
+        .subtitle {
+          font-size: 1.2rem;
+          color: #94a3b8;
+          margin-bottom: 40px;
+        }
+        .cards {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+          margin-bottom: 40px;
+        }
+        .card {
+          background: rgba(255,255,255,0.05);
+          border: 1px solid rgba(255,255,255,0.1);
+          border-radius: 12px;
+          padding: 24px;
+          transition: transform 0.2s, border-color 0.2s;
+        }
+        .card:hover {
+          transform: translateY(-2px);
+          border-color: #38bdf8;
+        }
+        .card-icon { font-size: 32px; margin-bottom: 8px; }
+        .card-title { font-size: 1rem; font-weight: 600; color: #f1f5f9; }
+        .card-desc { font-size: 0.85rem; color: #d4d4d8; margin-top: 4px; }
+        .info-box {
+          background: rgba(56, 189, 248, 0.1);
+          border: 1px solid rgba(56, 189, 248, 0.3);
+          border-radius: 12px;
+          padding: 20px;
+          margin-bottom: 24px;
+        }
+        .info-box code {
+          background: rgba(0,0,0,0.3);
+          padding: 2px 8px;
+          border-radius: 4px;
+          font-size: 0.9rem;
+          color: #38bdf8;
+        }
+        .path-list {
+          display: flex;
+          justify-content: center;
+          margin-top: 12px;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+        .path-badge {
+          background: rgba(129, 140, 248, 0.15);
+          border: 1px solid rgba(129, 140, 248, 0.3);
+          padding: 6px 14px;
+          border-radius: 20px;
+          font-size: 0.9rem;
+          font-family: monospace;
+          color: #a5b4fc;
+        }
+        footer {
+          color: #475569;
+          font-size: 0.8rem;
+          margin-top: 20px;
+        }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div class="logo">޴󰦁󰦙</div>
+        <h1>Kubernetes Local na Internet</h1>
+        <p class="subtitle">
+          Esta pagina esta rodando em um Pod no Kind (WSL), exposta para o
+          mundo via ngrok
+        </p>
+
+        <div class="cards">
+          <div class="card">
+            <div class="card-icon">񊦖</div>
+            <div class="card-title">Gateway API</div>
+            <div class="card-desc">Roteamento moderno do Kubernetes (substitui o Ingress)</div>
+          </div>
+          <div class="card">
+            <div class="card-icon"></div>
+            <div class="card-title">ngrok</div>
+            <div class="card-desc">Tunel seguro entre a internet e o localhost</div>
+          </div>
+          <div class="card">
+            <div class="card-icon"></div>
+            <div class="card-title">Kind</div>
+            <div class="card-desc">Cluster Kubernetes rodando em containers Docker</div>
+          </div>
+          <div class="card">
+            <div class="card-icon"></div>
+            <div class="card-title">WSL2</div>
+            <div class="card-desc">Linux dentro do Windows com Docker</div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>Rotas disponiveis neste Gateway:</strong>
+          <div class="path-list">
+            <span class="path-badge">/</span>
+            <span class="path-badge">/api</span>
+            <span class="path-badge">/web</span>
+          </div>
+        </div>
+
+        <p class="footer">
+          Curso Kubernetes Fundamentos &ndash; Modulo 02, Aula 07d
+        </p>
+      </div>
+    </body>
+    </html>
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ngrok-demo
+  namespace: demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ngrok-demo
+  template:
+    metadata:
+      labels:
+        app: ngrok-demo
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:alpine
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: html
+          mountPath: /usr/share/nginx/html
+          readOnly: true
+      volumes:
+      - name: html
+        configMap:
+          name: ngrok-demo-html
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ngrok-demo-service
+  namespace: demo
+spec:
+  selector:
+    app: ngrok-demo
+  ports:
+  - port: 80
+    targetPort: 80
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: ngrok-demo-route
+  namespace: demo
+spec:
+  parentRefs:
+  - name: meu-gateway
+    namespace: gateway-infra
+  rules:
+  - matches:
+    - path:
+        type: Exact
+        value: /
+    backendRefs:
+    - name: ngrok-demo-service
+      port: 80
