@@ -16,7 +16,7 @@ Obs:
 - podname = metadata: name: podname (não o nome do arquivo)
 - Flag -f = filename (dessa vez sim, o nome do arquivo)
 ```cmd
-kubectl apply -f nginx-pod.yaml
+kubectl apply -f arquivo.yaml
 kubectl get pod
 kubectl logs podname
 kubectl describe pods podname
