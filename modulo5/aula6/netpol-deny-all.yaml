@@ -1,0 +1,27 @@
+# Network Policy: Deny All (Bloquear tudo)
+#
+# Esta policy bloqueia TODO o tráfego de entrada (ingress) para
+# TODOS os pods no namespace "loja".
+#
+# É a primeira policy que aplicamos - a estratégia é:
+# 1. Bloquear tudo (esta policy)
+# 2. Liberar apenas o necessário (policies seguintes)
+#
+# Isso segue o princípio do menor privilégio.
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-all
+  namespace: loja
+spec:
+  # podSelector vazio {} = seleciona TODOS os pods do namespace
+  podSelector: {}
+
+  # Tipo de regra: ingress (tráfego de entrada)
+  policyTypes:
+  - Ingress
+
+  # Nenhuma regra de ingress definida = BLOQUEIA TUDO
+  # Se tivéssemos uma seção "ingress" com regras, elas seriam permitidas.
+  # Sem a seção "ingress", nenhum tráfego de entrada é permitido.

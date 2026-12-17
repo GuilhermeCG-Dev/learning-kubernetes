@@ -1,0 +1,32 @@
+# Network Policy: Permitir API acessar o Banco
+#
+# Esta policy libera o tráfego de entrada (ingress) no Banco
+# APENAS vindo de pods com a label role: api.
+#
+# Resultado final (com todas as policies aplicadas):
+# Frontend --> API      ✓ (permitido pela policy allow-frontend-to-api)
+# API      --> Banco    ✓ (permitido por esta policy)
+# Frontend -> Banco    X (bloqueado, frontend não tem role: api)
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-api-to-banco
+  namespace: loja
+spec:
+  # Esta policy se aplica aos pods com role: banco (o alvo/destino)
+  podSelector:
+    matchLabels:
+      role: banco
+
+  # Tipo de regra: ingress (tráfego de entrada)
+  policyTypes:
+  - Ingress
+
+  # Regras de entrada permitidas
+  ingress:
+  - from:
+    # Permite tráfego APENAS de pods com label role: api
+    - podSelector:
+        matchLabels:
+          role: api

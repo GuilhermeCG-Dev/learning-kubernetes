@@ -1,0 +1,20 @@
+# Configuração do Kind para usar com Calico CNI
+# O Kind usa kindnet como CNI padrão, que NÃO suporta Network Policies.
+# Este arquivo desabilita o CNI padrão para que possamos instalar o Calico.
+#
+# Uso:
+#   kind create cluster --name netpol-cluster --config kind-config-calico.yaml
+
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+
+# Um node de control-plane é suficiente para esta prática
+nodes:
+  - role: control-plane
+
+networking:
+  # Desabilita o CNI padrão (kindnet) - vamos instalar o Calico manualmente
+  disableDefaultCNI: true
+
+  # Subnet de pods exigida pelo Calico (padrão do Calico é 192.168.0.0/16)
+  podSubnet: "192.168.0.0/16"

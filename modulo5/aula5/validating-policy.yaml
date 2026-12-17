@@ -1,0 +1,20 @@
+apiVersion: policies.kyverno.io/v2
+kind: ValidatingPolicy
+metadata:
+  name: require-labels
+spec:
+  evaluation:
+    mode: kubernetes
+  matchConstraints:
+    resourceRules:
+    - apiGroups: ["v1"]
+      operations: ["CREATE", "UPDATE"]
+      resources: ["pods"]
+  variables:
+    - name: "Labels"
+      expression: "object.metadata.labels.orValue([])"
+  validations:
+    - message: "Pods must have 'app' and 'version' labels"
+      expression: |
+        has(variables.Labels.app) &&
+        has(variables.Labels.version)
