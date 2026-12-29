@@ -31,9 +31,10 @@ kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 nodes:
 - role: control-plane
+- role: worker
 ```
 
-Isso cria um cluster de **um único node**, suficiente para os primeiros testes. Para ter mais máquinas, adicione uma linha `- role: worker` para cada uma.
+Isso cria um cluster com **dois nodes**: o `control-plane`, que gerencia o cluster, e o `worker`, onde as aplicações rodam. Para ter mais workers, repita a linha `- role: worker`.
 
 ---
 
