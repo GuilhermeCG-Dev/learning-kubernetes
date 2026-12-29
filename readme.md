@@ -43,7 +43,7 @@ Isso cria um cluster com **dois nodes**: o `control-plane`, que gerencia o clust
 O **Pod** é a menor unidade do Kubernetes: é onde o seu container roda.
 
 ```cmd
-kubectl apply -f nginx-pod.yaml
+kubectl apply -f arquivo.yaml
 kubectl get pod
 kubectl describe pod nginx-pod
 kubectl logs nginx-pod
