@@ -1,3 +1,6 @@
+# ATENÇÃO: esta imagem escuta na porta 8084, mas os manifestos (nginx-pod.yaml e
+# nginx-deployment.yaml) usam a imagem oficial nginx:1.27 na porta 80.
+# Ou seja, esta imagem customizada não roda no cluster (serve apenas à demo de Docker).
 FROM nginx:alpine
 
 # Remove a config padrão

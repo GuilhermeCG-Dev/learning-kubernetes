@@ -1,0 +1,34 @@
+# Pod "debug-pod" - pod de debug para testar permissões RBAC
+# Usa o ServiceAccount "dev-sa" para se autenticar na API do Kubernetes
+# A imagem bitnami/kubectl já vem com o kubectl instalado,
+# permitindo testar permissões diretamente de dentro do pod
+apiVersion: v1
+kind: Pod
+metadata:
+  # Nome do pod
+  name: debug-pod
+  # Namespace onde o pod será criado (mesmo do ServiceAccount)
+  namespace: dev
+  labels:
+    app: debug
+    purpose: rbac-testing
+spec:
+  # ServiceAccount que o pod vai usar para se autenticar na API
+  # O Kubernetes monta automaticamente o token em:
+  # /var/run/secrets/kubernetes.io/serviceaccount/token
+  serviceAccountName: dev-sa
+  containers:
+  - name: debug
+    # Imagem com kubectl pré-instalado para testes
+    image: bitnami/kubectl:latest
+    # Manter o pod rodando indefinidamente para podermos fazer exec
+    command:
+      - sleep
+      - infinity
+    resources:
+      requests:
+        memory: "64Mi"
+        cpu: "100m"
+      limits:
+        memory: "128Mi"
+        cpu: "200m"

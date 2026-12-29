@@ -3,6 +3,8 @@ apiVersion: kind.x-k8s.io/v1alpha4
 nodes:
 - role: control-plane
   extraPortMappings:
+  # ATENÇÃO: aqui é mapeada a porta 30090, mas o nginx-service.yaml usa nodePort 30080.
+  # Com isso, o acesso via localhost não chega ao Service pelo NodePort.
   - containerPort: 30090
     hostPort: 30090
     protocol: TCP

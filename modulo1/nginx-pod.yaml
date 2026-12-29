@@ -7,6 +7,7 @@ metadata:
 spec:
   containers:
   - name: nginx
+    # ATENÇÃO: imagem oficial (porta 80), e não a imagem customizada do Dockerfile (porta 8084).
     image: nginx:1.27
     ports:
     - containerPort: 80

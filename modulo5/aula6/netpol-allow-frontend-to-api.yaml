@@ -1,0 +1,32 @@
+# Network Policy: Permitir frontend acessar a API
+#
+# Esta policy libera o tráfego de entrada (ingress) na API
+# APENAS vindo de pods com a label role: frontend.
+#
+# Resultado:
+# Frontend --> API      ✓ (permitido por esta policy)
+# Banco    --> API      X (bloqueado pela deny-all)
+# Gateway  --> API      X (bloqueado pela deny-all)
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-frontend-to-api
+  namespace: loja
+spec:
+  # Esta policy se aplica aos pods com role: api (o alvo/destino)
+  podSelector:
+    matchLabels:
+      role: api
+
+  # Tipo de regra: ingress (tráfego de entrada)
+  policyTypes:
+  - Ingress
+
+  # Regras de entrada permitidas
+  ingress:
+  - from:
+    # Permite tráfego APENAS de pods com label role: frontend
+    - podSelector:
+        matchLabels:
+          role: frontend
