@@ -13,8 +13,8 @@ Repositório criado para estudar **Kubernetes e suas principais funcionalidades*
 | [1. Fundamentos](#modulo-1) | Cluster, Pod, Deployment, Service | [Resumo](modulo1/resumo-teoria-1.md) |
 | [2. Aplicações e rede](#modulo-2) | Workloads, Service, Ingress, Gateway API, probes, agendamento | [Resumo](modulo2/resumo-teoria-2.md) |
 | [3. Armazenamento](#modulo-3) | ConfigMap, emptyDir, PV e PVC | [Resumo](modulo3/resumo-teoria-3.md) |
-| [4. Escalabilidade](#modulo-4) | HPA, VPA, PDB, teste de estresse | [HPA](modulo4/hpa/hpa.md) · [VPA](modulo4/vpa/vpa.md) · [PDB](modulo4/pdb/pdb.md) · [Estresse](modulo4/stress-test/stress-test.md) |
-| [5. Segurança](#modulo-5) | Autenticação, RBAC, PSA, Kyverno, NetworkPolicy | [Autenticação](modulo5/autenticacao.md) · [Ferramentas](modulo5/ferramentas-de-seguranca.md) · [aulas](#modulo-5) |
+| [4. Escalabilidade](#modulo-4) | HPA, VPA, PDB, teste de estresse | [Resumo](modulo4/resumo-teoria-4.md) · [HPA](modulo4/hpa/hpa.md) · [VPA](modulo4/vpa/vpa.md) · [PDB](modulo4/pdb/pdb.md) · [Estresse](modulo4/stress-test/stress-test.md) |
+| [5. Segurança](#modulo-5) | Autenticação, RBAC, PSA, Kyverno, NetworkPolicy | [Resumo](modulo5/resumo-teoria-5.md) · [Autenticação](modulo5/autenticacao.md) · [Ferramentas](modulo5/ferramentas-de-seguranca.md) · [aulas](#modulo-5) |
 
 Atalhos: [alias do `kubectl`](#alias) · [Linux / WSL](#linux-wsl)
 
