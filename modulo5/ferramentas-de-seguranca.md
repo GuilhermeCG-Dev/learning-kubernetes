@@ -24,7 +24,7 @@ flowchart LR
 | Fase | Quando acontece | O que faz | Ferramentas |
 |------|-----------------|-----------|-------------|
 | 🔍 **Prevenção** | Antes do deploy | Encontra problemas antes de chegarem ao cluster | Trivy, kubescape |
-| 🔒 **Proteção** | Dentro do cluster | Limita o que pode ser feito e quem pode fazer | RBAC, SecurityContext, NetworkPolicy |
+| 🔒 **Proteção** | Dentro do cluster | Limita o que pode ser feito e quem pode fazer | RBAC, SecurityContext, NetworkPolicy, Kyverno |
 | 👁️ **Detecção** | Em runtime (rodando) | Percebe comportamento suspeito em tempo real | Falco |
 
 ---

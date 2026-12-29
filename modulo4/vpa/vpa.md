@@ -1,4 +1,4 @@
-# VPA - Vertical Pod Autoescaler
+# VPA - Vertical Pod Autoscaler
 
 ## O que é
 

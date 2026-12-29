@@ -21,7 +21,7 @@ Quando falamos de QoS no Kubernetes, existem **três categorias principais**, de
 
 ### Best Effort
 
-Se não configurarmos `Requests` e `Limits`, os pods serão os **primeiros a serem eliminados** em caso de *drain* ou remoção de nós.
+Se não configurarmos `Requests` e `Limits`, os pods serão os **primeiros a serem eliminados** quando faltar recurso no node.
 
 ### Burstable
 
@@ -59,7 +59,7 @@ resources:
 
 > Recomenda-se essa configuração em ambientes produtivos para garantir que a aplicação tenha os recursos necessários para funcionar.
 
-> ⚠️ **Atenção:** a ordem de eliminação por QoS vale para a **falta de recursos no node** (*node-pressure eviction*), não para *drain* ou remoção de nós.
+> ⚠️ **Atenção:** a ordem de eliminação por QoS vale para a **falta de recursos no node** (*node-pressure eviction*). Em um *drain* ou remoção de nó, todos os Pods do node são removidos, independentemente da categoria.
 
 ## Arquivos de exemplo
 

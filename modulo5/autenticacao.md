@@ -83,7 +83,7 @@ securityContext:
 
 | Nível | Segurança | O que faz |
 |-------|-----------|-----------|
-| 🟢 **Restricted** | Máxima, para produção | Exige `runAsNonRoot`, drop de todas as capabilities e `readOnly` |
+| 🟢 **Restricted** | Máxima, para produção | Exige `runAsNonRoot`, drop de todas as capabilities, `allowPrivilegeEscalation: false` e `seccompProfile` |
 | 🟡 **Baseline** | Mínima | Bloqueia configurações perigosas óbvias: `hostNetwork`, `hostPID`, `privileged` |
 | 🔴 **Privileged** | Sem restrições | **PERIGOSO!** Pode fazer qualquer coisa no host |
 

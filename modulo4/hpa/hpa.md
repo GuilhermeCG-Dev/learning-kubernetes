@@ -1,4 +1,4 @@
-# HPA (Horizontal Pod Autoescaler)
+# HPA (Horizontal Pod Autoscaler)
 
 O HPA é utilizado para **gerenciar a quantidade de pods em tempo real**, com base em métricas.
 
