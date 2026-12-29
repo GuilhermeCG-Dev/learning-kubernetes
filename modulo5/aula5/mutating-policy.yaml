@@ -1,11 +1,12 @@
-apiVersion: policies.kyverno.io/v2
+apiVersion: policies.kyverno.io/v1
 kind: MutatingPolicy
 metadata:
   name: add-safe-to-evict
 spec:
   matchConstraints:
     resourceRules:
-    - apiGroups: ["v1"]
+    - apiGroups: [""] # grupo vazio = API core
+      apiVersions: ["v1"]
       operations: ["CREATE", "UPDATE"]
       resources: ["pods"]
   matchConditions:
@@ -16,8 +17,13 @@ spec:
   - name: annotation-not-present
     expression: |
       !has(object.metadata.annotations) ||
-      !has(object.metadata.annotations."cluster-autoscaler.kubernetes.io/safe-to-evict")
+      !("cluster-autoscaler.kubernetes.io/safe-to-evict" in object.metadata.annotations)
   mutations:
-  - set:
-      path: "/metadata/annotations/cluster-autoscaler.kubernetes.io~1safe-to-evict"
-      value: "true"
+  - patchType: ApplyConfiguration
+    applyConfiguration:
+      expression: |
+        Object{
+          metadata: Object.metadata{
+            annotations: {"cluster-autoscaler.kubernetes.io/safe-to-evict": "true"}
+          }
+        }

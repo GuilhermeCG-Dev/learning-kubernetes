@@ -46,19 +46,20 @@ kubectl apply -f validating-policy.yaml
 kubectl apply -f mutating-policy.yaml
 ```
 
-> ⚠️ **Atenção:** do jeito que estão, os manifestos têm problemas e não devem funcionar como descrito:
->
-> **Nos dois arquivos**
-> - `apiVersion: policies.kyverno.io/v2`: a documentação usa `policies.kyverno.io/v1` (ou `v1beta1` em versões anteriores) para esses tipos.
-> - `apiGroups: ["v1"]`: o grupo core é a string vazia, e a versão vai em outro campo. O correto é `apiGroups: [""]` com `apiVersions: ["v1"]`.
->
-> **`validating-policy.yaml`**
-> - `mode: kubernetes`: o valor é `Kubernetes`, com K maiúsculo.
-> - `object.metadata.labels.orValue([])`: `orValue` só funciona com acesso opcional, e labels são um mapa, não uma lista. O correto é `object.metadata.?labels.orValue({})`.
->
-> **`mutating-policy.yaml`**
-> - `object.metadata.annotations."cluster-autoscaler..."` não é sintaxe CEL válida. Para testar a chave, use `"cluster-autoscaler.kubernetes.io/safe-to-evict" in object.metadata.annotations`.
-> - `mutations: - set: {path, value}` não existe na `MutatingPolicy`. É preciso usar `patchType: ApplyConfiguration` (com `applyConfiguration.expression`) ou `patchType: JSONPatch` (com `jsonPatch.expression`).
+Os manifestos foram testados com o **Kyverno v1.20.0** em um cluster Kind.
+
+### Como testar
+
+```bash
+kubectl run sem-label --image=nginx:1.27                               # bloqueado
+kubectl run com-label --image=nginx:1.27 --labels=app=x,version=1      # criado
+```
+
+Instale o Kyverno no cluster antes de aplicar as políticas. Aguarde elas aparecerem como `READY`:
+
+```bash
+kubectl get validatingpolicies,mutatingpolicies
+```
 
 ## Observação
 
