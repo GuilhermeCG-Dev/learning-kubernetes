@@ -7,12 +7,13 @@ spec:
   - name: init-myservice
     image: busybox:1.36
     command: ['sh', '-c']
-    args: [
-      'echo "Init container iniciando..."',
-      'echo "Verificando dependencias..."',
-      'sleep 5',
-      'echo "Dependencias prontas!"'
-    ]
+    args:
+    # Com "sh -c", o script inteiro precisa estar em um unico item
+    - |
+      echo "Init container iniciando..."
+      echo "Verificando dependencias..."
+      sleep 5
+      echo "Dependencias prontas!"
   containers:
   - name: app
     image: nginx:1.25
