@@ -10,7 +10,7 @@ metadata:
   namespace: dev
 rules:
 # Regra: acesso de leitura a pods e services
-- apiGroups: [""] # Grupo vazio = API core (pods, services, confignaps, etc.)
+- apiGroups: [""] # Grupo vazio = API core (pods, services, configmaps, etc.)
   resources: 
   - pods      # Permite interagir com pods
   - services  # Permite interagir com services

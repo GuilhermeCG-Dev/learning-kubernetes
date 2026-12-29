@@ -22,6 +22,7 @@ Todo Pod já vem com um SA padrão.
 
 | Arquivo | Recurso | Função |
 |---|---|---|
+| `namespace-dev.yaml` | Namespace `dev` | Namespace onde todos os recursos são criados. |
 | `serviceaccount-sa.yaml` | ServiceAccount `dev-sa` | Identidade do Pod no namespace `dev`. |
 | `role-sa.yaml` | Role `pod-reader` | Permite `get`, `list` e `watch` em `pods` e `services` no namespace `dev`. |
 | `rolebinding-sa.yaml` | RoleBinding `sa-pod-reader-binding` | Liga o `dev-sa` à Role `pod-reader`. |
@@ -29,18 +30,15 @@ Todo Pod já vem com um SA padrão.
 
 ### Passo a passo
 
-**1.** Rode na ordem: `serviceaccount-sa`, `role-sa`, `rolebinding-sa` e `pode-com-sa`.
+**1.** Rode na ordem: `namespace-dev`, `serviceaccount-sa`, `role-sa`, `rolebinding-sa` e `pod-com-sa`.
 
 ```bash
+kubectl apply -f namespace-dev.yaml
 kubectl apply -f serviceaccount-sa.yaml
 kubectl apply -f role-sa.yaml
 kubectl apply -f rolebinding-sa.yaml
 kubectl apply -f pod-com-sa.yaml
 ```
-
-> ⚠️ **Atenção:** o nome correto do quarto arquivo é `pod-com-sa.yaml` (e não `pode-com-sa`).
-
-> ⚠️ **Atenção:** todos os manifestos usam o namespace `dev`, mas nenhum deles o cria. Se ele ainda não existir, rode antes `kubectl create namespace dev`.
 
 **2.** Execute o comando para entrar no Pod:
 

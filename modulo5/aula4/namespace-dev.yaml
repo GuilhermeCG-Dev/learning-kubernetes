@@ -1,0 +1,5 @@
+# Namespace "dev" - precisa existir antes dos demais recursos desta aula
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev
