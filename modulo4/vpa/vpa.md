@@ -31,11 +31,9 @@ git clone https://github.com/kubernetes/autoscaler.git
 
 ### 2. Executar o script de instalação
 
-Depois, executamos o arquivo `vpa.sh` no caminho abaixo:
+Depois, executamos o arquivo `vpa-up.sh` no caminho abaixo:
 
 ```bash
 cd autoscaler/vertical-pod-autoscaler/hack
 ./vpa-up.sh
 ```
-
-> ⚠️ **Atenção:** o texto acima cita `vpa.sh`, mas o nome correto do script é `vpa-up.sh`.
