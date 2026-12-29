@@ -9,4 +9,6 @@ spec:
   ports:
     - port: 80
       targetPort: 80
+      # ATENÇÃO: o kind-config.yaml mapeia a porta 30090, e não a 30080.
+      # Com isso, o acesso via localhost não chega ao Service pelo NodePort.
       nodePort: 30080
