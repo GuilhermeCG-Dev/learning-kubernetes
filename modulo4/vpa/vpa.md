@@ -37,3 +37,5 @@ Depois, executamos o arquivo `vpa.sh` no caminho abaixo:
 cd autoscaler/vertical-pod-autoscaler/hack
 ./vpa-up.sh
 ```
+
+> ⚠️ **Atenção:** o texto acima cita `vpa.sh`, mas o nome correto do script é `vpa-up.sh`.

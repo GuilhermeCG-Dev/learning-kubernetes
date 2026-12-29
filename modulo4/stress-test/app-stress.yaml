@@ -3,6 +3,8 @@ kind: Deployment
 metadata:
   name: stress-app
 spec:
+  # ATENÇÃO: com replicas: 0 o HPA fica desativado (ScalingDisabled), mesmo com
+  # minReplicas: 2. Ele só passa a agir depois de escalar para pelo menos 1 réplica.
   replicas: 0
   selector:
     matchLabels:

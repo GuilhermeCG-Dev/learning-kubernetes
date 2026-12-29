@@ -18,6 +18,8 @@ spec:
         ports:
         - containerPort: 80
         # Resources bem definidos
+        # ATENÇÃO: requests menores que limits classificam o Pod como Burstable,
+        # embora o pdb.md recomende Guaranteed em produção.
         resources:
           # Requests: garantido pelo scheduler
           requests:

@@ -7,6 +7,8 @@
 - Isso garante que, no mínimo, um determinado número de réplicas dessa aplicação esteja **sempre ativo**.
 - O Kubernetes monitora essa configuração e orquestra o cluster para manter esse número de pods em execução.
 
+> ⚠️ **Atenção:** o PDB só limita **interrupções voluntárias** (ex.: *drain*). Ele não protege contra falhas de um node nem recria pods.
+
 ## QoS (Quality of Service)
 
 Quando falamos de QoS no Kubernetes, existem **três categorias principais**, definidas pela forma como configuramos `Requests` e `Limits`:
@@ -56,6 +58,8 @@ resources:
 > Para o Pod ser classificado como Guaranteed, **CPU e memória** precisam ter `Requests` iguais aos `Limits`, em todos os containers. O valor de CPU acima é apenas ilustrativo.
 
 > Recomenda-se essa configuração em ambientes produtivos para garantir que a aplicação tenha os recursos necessários para funcionar.
+
+> ⚠️ **Atenção:** a ordem de eliminação por QoS vale para a **falta de recursos no node** (*node-pressure eviction*), não para *drain* ou remoção de nós.
 
 ## Arquivos de exemplo
 

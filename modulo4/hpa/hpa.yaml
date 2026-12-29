@@ -25,6 +25,8 @@ spec:
         value: 50
         periodSeconds: 30
     scaleUp:
+      # ATENÇÃO: o valor abaixo é em segundos (não em %), e 0 significa sem janela de
+      # estabilização. A nota "K8s 1.35+" se aplica ao campo tolerance, não a este.
       stabilizationWindowSeconds: 0    # 0% = reage imediatamente a qualquer aumento (K8s 1.35+)
       # tolerance: 0
       policies:
